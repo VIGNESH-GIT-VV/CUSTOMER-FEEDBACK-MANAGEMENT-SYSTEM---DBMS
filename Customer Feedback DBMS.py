@@ -5,7 +5,6 @@ import re
 import csv
 import os
 
-# --- DATABASE SETUP ---
 def init_db():
     conn = sqlite3.connect("feedback.db")
     cursor = conn.cursor()
@@ -20,17 +19,15 @@ def init_db():
     conn.commit()
     conn.close()
 
-    # Default admin password file
+
     if not os.path.exists("admin_config.txt"):
         with open("admin_config.txt", "w") as f:
             f.write("admin123")
 
-# --- EMAIL VALIDATION ---
 def is_valid_email(email):
     pattern = r'^[\w\.-]+@[\w\.-]+\.\w+$'
     return re.match(pattern, email)
 
-# --- SUBMIT FEEDBACK ---
 def submit_feedback():
     name = name_var.get()
     email = email_var.get()
@@ -55,7 +52,6 @@ def submit_feedback():
     email_var.set("")
     comment_box.delete("1.0", tk.END)
 
-# --- EXPORT TO CSV ---
 def export_csv():
     file_path = filedialog.asksaveasfilename(defaultextension=".csv", filetypes=[("CSV files", "*.csv")])
     if not file_path:
@@ -74,7 +70,6 @@ def export_csv():
 
     messagebox.showinfo("Exported", f"Feedback exported to {file_path}")
 
-# --- DELETE FEEDBACK ---
 def delete_feedback(tree):
     selected = tree.selection()
     if not selected:
@@ -90,7 +85,6 @@ def delete_feedback(tree):
         tree.delete(item)
     messagebox.showinfo("Deleted", "Selected feedback deleted.")
 
-# --- EDIT FEEDBACK ---
 def edit_feedback(tree):
     selected = tree.selection()
     if not selected:
@@ -115,7 +109,6 @@ def edit_feedback(tree):
     else:
         messagebox.showerror("Error", "Invalid input or cancelled.")
 
-# --- ADMIN PANEL ---
 def view_feedback():
     admin_window = tk.Toplevel(root)
     admin_window.title("Admin - Feedback Viewer")
@@ -144,7 +137,6 @@ def view_feedback():
     tk.Button(button_frame, text="Export to CSV", command=export_csv, width=15).pack(side=tk.LEFT, padx=5)
     tk.Button(button_frame, text="Change Password", command=change_admin_password, width=15).pack(side=tk.LEFT, padx=5)
 
-# --- PASSWORD CHANGE ---
 def change_admin_password():
     current_password = simpledialog.askstring("Change Password", "Enter current password:", show='*')
     with open("admin_config.txt", "r") as f:
@@ -158,7 +150,6 @@ def change_admin_password():
             f.write(new_password)
         messagebox.showinfo("Success", "Password updated.")
 
-# --- ADMIN LOGIN ---
 def admin_login():
     password = admin_password_var.get()
     with open("admin_config.txt", "r") as f:
@@ -169,7 +160,6 @@ def admin_login():
     else:
         messagebox.showerror("Error", "Invalid password.")
 
-# --- OPEN LOGIN WINDOW ---
 def open_admin():
     global login_window, admin_password_var
     login_window = tk.Toplevel(root)
@@ -181,7 +171,6 @@ def open_admin():
     tk.Entry(login_window, textvariable=admin_password_var, show="*").pack()
     tk.Button(login_window, text="Login", command=admin_login).pack(pady=10)
 
-# --- OPEN USER WINDOW ---
 def open_user():
     user_window = tk.Toplevel(root)
     user_window.title("Submit Feedback")
@@ -203,7 +192,6 @@ def open_user():
 
     tk.Button(user_window, text="Submit Feedback", command=submit_feedback).pack(pady=10)
 
-# --- MAIN WINDOW ---
 init_db()
 root = tk.Tk()
 root.title("Customer Feedback Management System")
